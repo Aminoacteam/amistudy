@@ -1,0 +1,105 @@
+@layer reset, tokens, base, layout, components, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    /* Literal Neo-Brutalist Comic Palette */
+    --c-bg-l: #fffdf2;
+    --c-bg-d: #12141c;
+    --c-card-l: #ffffff;
+    --c-card-d: #1c202c;
+    --c-card2-l: #f6f2df;
+    --c-card2-d: #252a3a;
+
+    --c-ink-l: #111111;
+    --c-ink-d: #f9f7ef;
+    --c-muted-l: #474747;
+    --c-muted-d: #b7becf;
+
+    --c-stroke-l: #111111;
+    --c-stroke-d: #050608;
+    --c-border-l: #111111;
+    --c-border-d: #e9e4d0;
+    --c-dot-l: rgba(17, 17, 17, 0.13);
+    --c-dot-d: rgba(255, 255, 255, 0.09);
+
+    /* High-contrast Arcade Candy Colors (always crisp with #111 ink!) */
+    --pad-ink: #111111;
+    --candy-yellow: #ffe14d;
+    --candy-mint: #38e4ae;
+    --candy-pink: #ff7ab8;
+    --candy-sky: #66ccff;
+    --candy-orange: #ffa257;
+    --candy-lilac: #c6a4ff;
+    --candy-coral: #ff7a70;
+
+    /* Semantic Tokens + Fallback for browsers without light-dark() */
+    --bg: var(--c-bg-l);
+    --card: var(--c-card-l);
+    --card-2: var(--c-card2-l);
+    --ink: var(--c-ink-l);
+    --muted: var(--c-muted-l);
+    --border: var(--c-border-l);
+    --shadow-ink: var(--c-stroke-l);
+    --dot-color: var(--c-dot-l);
+
+    @media (prefers-color-scheme: dark) {
+      --bg: var(--c-bg-d);
+      --card: var(--c-card-d);
+      --card-2: var(--c-card2-d);
+      --ink: var(--c-ink-d);
+      --muted: var(--c-muted-d);
+      --border: var(--c-border-d);
+      --shadow-ink: #000000;
+      --dot-color: var(--c-dot-d);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      --bg: light-dark(var(--c-bg-l), var(--c-bg-d));
+      --card: light-dark(var(--c-card-l), var(--c-card-d));
+      --card-2: light-dark(var(--c-card2-l), var(--c-card2-d));
+      --ink: light-dark(var(--c-ink-l), var(--c-ink-d));
+      --muted: light-dark(var(--c-muted-l), var(--c-muted-d));
+      --border: light-dark(var(--c-border-l), var(--c-border-d));
+      --shadow-ink: light-dark(var(--c-stroke-l), #000000);
+      --dot-color: light-dark(var(--c-dot-l), var(--c-dot-d));
+    }
+
+    /* Typography */
+    --font-sans: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+
+    /* Neo-Brutalist Geometry */
+    --b-w: 2.5px;
+    --b-thick: 3px;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --radius-lg: 14px;
+    --shadow-sm: 3px 3px 0 var(--shadow-ink);
+    --shadow-md: 5px 5px 0 var(--shadow-ink);
+    --shadow-lg: 8px 8px 0 var(--shadow-ink);
+
+    accent-color: var(--candy-mint);
+    scrollbar-color: var(--border) var(--card-2);
+  }
+
+  @media (forced-colors: active) {
+    :root {
+      --bg: Canvas;
+      --card: Canvas;
+      --card-2: Canvas;
+      --ink: CanvasText;
+      --muted: GrayText;
+      --border: CanvasText;
+      --shadow-ink: CanvasText;
+    }
+  }
+}
